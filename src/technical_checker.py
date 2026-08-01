@@ -23,5 +23,5 @@ def _evaluate(control, config):
     if rule["type"] == "boolean_true":
         return "pass" if value is True else "fail"
     if rule["type"] == "min":
-        return "pass" if isinstance(value, (int, float)) and value >= rule["value"] else "fail"
+        return "pass" if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= rule["value"] else "fail"
     return "fail"
