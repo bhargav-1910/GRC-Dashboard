@@ -108,5 +108,159 @@
     "policy_file": "malware_policy.md",
     "config_key": "antivirus_enabled",
     "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "asset_inventory",
+    "name": "Asset inventory",
+    "iso": "A.5.9",
+    "soc2": "CC3.2",
+    "nist": "ID.AM-01",
+    "policy_keyword": "asset inventory",
+    "policy_file": "asset_inventory_policy.md",
+    "config_key": "asset_inventory_maintained",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "incident_response",
+    "name": "Incident response",
+    "iso": "A.5.24",
+    "soc2": "CC7.3",
+    "nist": "RS.MA-01",
+    "policy_keyword": "incident response",
+    "policy_file": "incident_response_policy.md",
+    "config_key": "incident_alerting_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "third_party_security",
+    "name": "Third-party/supplier security",
+    "iso": "A.5.19",
+    "soc2": "CC9.2",
+    "nist": "GV.SC-01",
+    "policy_keyword": "supplier",
+    "policy_file": "third_party_policy.md",
+    "config_key": "vendor_risk_review_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "secure_disposal",
+    "name": "Secure disposal of media",
+    "iso": "A.7.10",
+    "soc2": "CC6.5",
+    "nist": "PR.DS-03",
+    "policy_keyword": "disposal",
+    "policy_file": "secure_disposal_policy.md",
+    "config_key": "secure_disposal_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "change_management",
+    "name": "Change management",
+    "iso": "A.8.32",
+    "soc2": "CC8.1",
+    "nist": "PR.PS-06",
+    "policy_keyword": "change management",
+    "policy_file": "change_management_policy.md",
+    "config_key": "change_management_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "network_segmentation",
+    "name": "Network segmentation",
+    "iso": "A.8.22",
+    "soc2": "CC6.6",
+    "nist": "PR.IR-01",
+    "policy_keyword": "network segmentation",
+    "policy_file": "network_segmentation_policy.md",
+    "config_key": "network_segmentation_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "physical_access",
+    "name": "Physical access control",
+    "iso": "A.7.2",
+    "soc2": "CC6.4",
+    "nist": "PR.AA-06",
+    "policy_keyword": "physical access",
+    "policy_file": "physical_access_policy.md",
+    "config_key": "badge_access_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "security_awareness",
+    "name": "Security awareness training",
+    "iso": "A.6.3",
+    "soc2": "CC1.4",
+    "nist": "PR.AT-01",
+    "policy_keyword": "security awareness",
+    "policy_file": "security_awareness_policy.md",
+    "config_key": "security_training_completion_pct",
+    "config_rule": { "type": "min", "value": 80 }
+  },
+  {
+    "id": "data_classification",
+    "name": "Data classification",
+    "iso": "A.5.12",
+    "soc2": "C1.1",
+    "nist": "ID.AM-05",
+    "policy_keyword": "data classification",
+    "policy_file": "data_classification_policy.md",
+    "config_key": "data_classification_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "remote_access",
+    "name": "Remote access / VPN",
+    "iso": "A.8.1",
+    "soc2": "CC6.6",
+    "nist": "PR.IR-01",
+    "policy_keyword": "remote access",
+    "policy_file": "remote_access_policy.md",
+    "config_key": "vpn_required_for_remote_access",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "least_privilege_review",
+    "name": "Least-privilege access reviews",
+    "iso": "A.5.18",
+    "soc2": "CC6.3",
+    "nist": "PR.AA-05",
+    "policy_keyword": "least privilege",
+    "policy_file": "least_privilege_policy.md",
+    "config_key": "access_review_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "clock_sync",
+    "name": "Clock synchronization",
+    "iso": "A.8.17",
+    "soc2": "CC7.2",
+    "nist": "PR.PS-01",
+    "policy_keyword": "clock synchronization",
+    "policy_file": "clock_sync_policy.md",
+    "config_key": "clock_sync_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "secure_development",
+    "name": "Secure development lifecycle",
+    "iso": "A.8.25",
+    "soc2": "CC8.1",
+    "nist": "PR.PS-06",
+    "policy_keyword": "secure development",
+    "policy_file": "secure_development_policy.md",
+    "config_key": "secure_sdlc_enabled",
+    "config_rule": { "type": "boolean_true" }
+  },
+  {
+    "id": "capacity_management",
+    "name": "Capacity management",
+    "iso": "A.8.6",
+    "soc2": "A1.1",
+    "nist": "PR.IR-04",
+    "policy_keyword": "capacity management",
+    "policy_file": "capacity_management_policy.md",
+    "config_key": "capacity_monitoring_enabled",
+    "config_rule": { "type": "boolean_true" }
   }
 ]

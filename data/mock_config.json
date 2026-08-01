@@ -8,5 +8,19 @@
   "tls_enforced": true,
   "backup_configured": false,
   "vuln_scan_enabled": true,
-  "antivirus_enabled": true
+  "antivirus_enabled": true,
+  "asset_inventory_maintained": true,
+  "incident_alerting_enabled": true,
+  "vendor_risk_review_enabled": false,
+  "secure_disposal_enabled": true,
+  "change_management_enabled": true,
+  "network_segmentation_enabled": true,
+  "badge_access_enabled": true,
+  "security_training_completion_pct": 92,
+  "data_classification_enabled": true,
+  "vpn_required_for_remote_access": true,
+  "access_review_enabled": true,
+  "clock_sync_enabled": true,
+  "secure_sdlc_enabled": true,
+  "capacity_monitoring_enabled": true
 }
