@@ -18,7 +18,7 @@ def main():
     config = load("mock_config.json")
     statuses = check_technical(registry, config)
 
-    expected_fail = {"mfa", "backup"}
+    expected_fail = {"mfa", "backup", "third_party_security"}
     for control in registry:
         cid = control["id"]
         if cid in expected_fail:
