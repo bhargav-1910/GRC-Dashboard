@@ -47,7 +47,7 @@ The same three lenses drive both pages. The sample assessment reads `data/mock_c
 
 - **Scope is 24 controls, not all 93 Annex A controls.** These 24 were chosen because they're genuinely auto-checkable from a policy doc and a config flag; the rest would need real evidence collection this project doesn't have. That's a deliberate GRC scoping call, not an oversight.
 - **Cross-framework mappings are approximate.** ISO 27001, SOC 2, and NIST CSF don't map 1:1 — the codes shown are the closest equivalent, not a certified crosswalk.
-- **Failures are seeded on purpose.** MFA fails both lenses and the backup policy is a stub — the point of the dashboard is to catch exactly this kind of drift, so a demo with 10/10 green would prove nothing.
+- **Failures are seeded on purpose.** MFA fails both lenses and the backup policy is a stub — the point of the dashboard is to catch exactly this kind of drift, so a demo with 24/24 green would prove nothing.
 
 ## Limitations and next steps
 
@@ -56,6 +56,7 @@ This runs entirely on mock, authored data — no live cloud account, no real pol
 - **Risk pricing bolt-on** — a Monte Carlo estimate of annualized loss per failing control, turning "what's broken" into "what it could cost."
 - **Evidence freshness** — a `last_checked` date per control with a red/amber/green staleness indicator.
 - **PDF export** of the audit report.
+- **More config rule types** — the registry supports `boolean_true` and `min`; `max`, `equals`, and `in_list` would broaden what a single config value can express.
 - **Persistence** — assessments are session-only; saving results or comparing them over time would need a database and is deliberately out of scope for v2.
 
 ## Deploying
