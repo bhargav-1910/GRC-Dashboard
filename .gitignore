@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .venv/
 .streamlit/secrets.toml
+docs/superpowers/
+/compliance-posture-dashboard-PRD.md
