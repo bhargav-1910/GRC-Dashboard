@@ -16,10 +16,10 @@ def explain_policy(control, policies_dir):
     if status == "fail":
         path = os.path.join(policies_dir, control["policy_file"])
         if not os.path.isfile(path):
-            return f"Policy fail: no policy document found ('{control['policy_file']}' does not exist)."
-        return f"Policy fail: '{control['policy_keyword']}' not found in {control['policy_file']}."
+            return f"Policy fail: no policy document found (`{control['policy_file']}` does not exist)."
+        return f"Policy fail: `{control['policy_keyword']}` not found in `{control['policy_file']}`."
     return (
-        f"Policy stub: '{control['policy_keyword']}' found in {control['policy_file']}, "
+        f"Policy stub: `{control['policy_keyword']}` found in `{control['policy_file']}`, "
         f"but the document is only a placeholder (under {STUB_THRESHOLD} characters)."
     )
 

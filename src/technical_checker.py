@@ -1,5 +1,7 @@
 """Evaluates whether each control is technically enforced, based on data/mock_config.json."""
 
+import json
+
 
 def check_technical(registry, config):
     return {control["id"]: _evaluate(control, config) for control in registry}
@@ -11,7 +13,7 @@ def explain_technical(control, config):
     key = control["config_key"]
     if key not in config:
         return f"Technical fail: '{key}' is not present in the system config."
-    return f"Technical fail: `{key}` is `{config[key]}` in system config."
+    return f"Technical fail: `{key}` is `{json.dumps(config[key])}` in system config."
 
 
 def _evaluate(control, config):

@@ -11,6 +11,19 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## Tests
+
+Every module has a standalone check that runs against the real committed data (no mocks):
+
+```bash
+python tests/test_data_files.py
+python tests/test_technical_checker.py
+python tests/test_policy_checker.py
+python tests/test_evaluate.py
+python tests/test_render_helpers.py
+```
+All five should print `OK`.
+
 ## How it works
 
 Every control in `data/control_registry.json` is graded from three angles that all key off the same registry entry:

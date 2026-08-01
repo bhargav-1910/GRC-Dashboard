@@ -38,6 +38,7 @@ def main():
     # per the both-pass rule in PRD FR-3. (PRD S10 prose says "~70%" but
     # flags that as approximate -- the exact computed value is trusted here.)
     assert summary["overall_percent"] == 80, summary["overall_percent"]
+    assert set(summary) == {"total", "overall_percent", "passing", "red_flags", "needs_review"}
 
     assert by_id["mfa"]["technical_reason"] is not None
     assert by_id["mfa"]["policy_reason"] is not None

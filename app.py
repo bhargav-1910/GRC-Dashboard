@@ -123,9 +123,9 @@ st.markdown(
 
 st.markdown("<br>", unsafe_allow_html=True)
 st.markdown(
-    '<span class="legend-item"><span class="badge badge-green">Pass</span> control is covered</span>'
-    '<span class="legend-item"><span class="badge badge-amber">Stub</span> policy exists but is a placeholder</span>'
-    '<span class="legend-item"><span class="badge badge-red">Fail</span> not covered — needs remediation</span>',
+    f'<span class="legend-item">{status_badge_html("pass")} control is covered</span>'
+    f'<span class="legend-item">{status_badge_html("stub")} policy exists but is a placeholder</span>'
+    f'<span class="legend-item">{status_badge_html("fail")} not covered — needs remediation</span>',
     unsafe_allow_html=True,
 )
 
