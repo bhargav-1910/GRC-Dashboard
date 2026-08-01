@@ -1,0 +1,12 @@
+{
+  "mfa_enabled": false,
+  "rbac_enabled": true,
+  "password_min_length": 12,
+  "logging_enabled": true,
+  "monitoring_enabled": true,
+  "encryption_at_rest": true,
+  "tls_enforced": true,
+  "backup_configured": false,
+  "vuln_scan_enabled": true,
+  "antivirus_enabled": true
+}
