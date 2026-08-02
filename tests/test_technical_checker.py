@@ -5,7 +5,7 @@ import sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
 
-from src.technical_checker import check_technical, explain_technical
+from src.technical_checker import check_technical, explain_technical, explain_technical_answer
 
 
 def load(name):
@@ -35,6 +35,15 @@ def main():
 
     missing_key_control = {**mfa_control, "config_key": "does_not_exist"}
     assert check_technical([missing_key_control], config)["mfa"] == "fail"
+
+    answer_reason = explain_technical_answer(mfa_control, config)
+    assert answer_reason is not None and "answered no" in answer_reason
+    assert "mfa_enabled" not in answer_reason, "user-facing text must not leak the config key"
+
+    pw_control = next(c for c in registry if c["id"] == "password_policy")
+    assert explain_technical_answer(pw_control, {**config, "password_min_length": 4}) is not None
+    assert "below the required 12" in explain_technical_answer(pw_control, {**config, "password_min_length": 4})
+    assert explain_technical_answer(pw_control, config) is None
 
     print("OK:", statuses)
 

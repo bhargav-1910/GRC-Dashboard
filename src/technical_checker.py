@@ -16,6 +16,18 @@ def explain_technical(control, config):
     return f"Technical fail: `{key}` is `{json.dumps(config[key])}` in system config."
 
 
+def explain_technical_answer(control, config):
+    """Same verdict as explain_technical, worded for someone who answered a form
+    rather than someone reading a config file."""
+    if _evaluate(control, config) == "pass":
+        return None
+    rule = control["config_rule"]
+    value = config.get(control["config_key"])
+    if rule["type"] == "min":
+        return f"Technical fail: you entered {value} for {control['name']}, below the required {rule['value']}."
+    return f"Technical fail: you answered no for {control['name']}."
+
+
 def _evaluate(control, config):
     key = control["config_key"]
     if key not in config:

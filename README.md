@@ -8,18 +8,20 @@ Manually gathering evidence that a control is actually in place — a written po
 
 The dashboard ships with a second page where you answer for your own environment and upload your own policy documents (`.txt`, `.md`, `.pdf`, `.docx`) to get the same two-lens assessment. Nothing is stored — results live only in your browser session.
 
+The interactive policy lens is a keyword-and-length heuristic, not evidence review: it checks whether an uploaded document mentions each control's keyword and whether that document is substantial enough to look like a real policy. A single document that merely lists the keywords would score well.
+
 ![Interactive assessment screenshot](docs/screenshot-assessment.png)
 
 ## How to run it
 
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 ## Tests
 
-Every module has a standalone check that runs against the real committed data (no mocks):
+Most modules have a standalone check that runs against the real committed data (no mocks); `src/dashboard_render.py` is the one exception and currently has no test:
 
 ```bash
 python tests/test_data_files.py
@@ -30,6 +32,14 @@ python tests/test_render_helpers.py
 python tests/test_upload_checker.py
 ```
 All six should print `OK`.
+
+Two smoke checks catch import-time errors in the Streamlit entry points themselves (not covered by the module tests above):
+
+```bash
+python -c "import app"
+python pages/1_Run_Your_Own_Assessment.py
+```
+Both should exit 0. Streamlit's "missing ScriptRunContext" warnings on stderr are expected here — these files are being imported outside a real `streamlit run`, not rendered.
 
 ## How it works
 
@@ -47,7 +57,7 @@ The same three lenses drive both pages. The sample assessment reads `data/mock_c
 
 - **Scope is 24 controls, not all 93 Annex A controls.** These 24 were chosen because they're genuinely auto-checkable from a policy doc and a config flag; the rest would need real evidence collection this project doesn't have. That's a deliberate GRC scoping call, not an oversight.
 - **Cross-framework mappings are approximate.** ISO 27001, SOC 2, and NIST CSF don't map 1:1 — the codes shown are the closest equivalent, not a certified crosswalk.
-- **Failures are seeded on purpose.** MFA fails both lenses and the backup policy is a stub — the point of the dashboard is to catch exactly this kind of drift, so a demo with 24/24 green would prove nothing.
+- **Failures are seeded on purpose.** MFA fails both lenses, the backup policy is a stub, and third-party security fails both lenses too (no policy document, and `vendor_risk_review_enabled` is false) — the point of the dashboard is to catch exactly this kind of drift, so a demo with 24/24 green would prove nothing.
 
 ## Limitations and next steps
 

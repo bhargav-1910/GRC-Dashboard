@@ -15,6 +15,13 @@ def main():
     }
     ids = [c["id"] for c in registry]
     assert len(ids) == len(set(ids)), "duplicate control ids"
+    config_keys = [c["config_key"] for c in registry]
+    assert len(config_keys) == len(set(config_keys)), "duplicate config_key"
+    rule_types = {c["config_rule"]["type"] for c in registry}
+    assert rule_types <= {"boolean_true", "min"}, (
+        f"unknown config_rule type {rule_types - {'boolean_true', 'min'}} — "
+        "update the interactive page's widget dispatch and technical_checker together"
+    )
     for control in registry:
         missing = required_keys - control.keys()
         assert not missing, f"{control.get('id')} missing keys: {missing}"

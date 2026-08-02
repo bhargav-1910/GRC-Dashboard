@@ -66,8 +66,8 @@ def run(base_dir=None):
 
     return merge_results(
         registry,
-        check_policies(registry, policies_dir),
-        {c["id"]: explain_policy(c, policies_dir) for c in registry},
-        check_technical(registry, config),
-        {c["id"]: explain_technical(c, config) for c in registry},
+        policy_statuses=check_policies(registry, policies_dir),
+        policy_reasons={c["id"]: explain_policy(c, policies_dir) for c in registry},
+        technical_statuses=check_technical(registry, config),
+        technical_reasons={c["id"]: explain_technical(c, config) for c in registry},
     )

@@ -10,13 +10,15 @@ import sys
 
 # Running this file directly (the smoke check) puts pages/ on sys.path, not the
 # project root, so import src.* explicitly from the repo root.
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if root not in sys.path:
+    sys.path.insert(0, root)
 
 import streamlit as st
 
 from src.dashboard_render import render_dashboard
 from src.evaluate import load_registry, merge_results
-from src.technical_checker import check_technical, explain_technical
+from src.technical_checker import check_technical, explain_technical_answer
 from src.upload_checker import (
     check_policies_from_uploads,
     explain_policy_from_uploads,
@@ -71,16 +73,16 @@ if submitted:
     for upload in uploads or []:
         text = extract_text(upload.name, upload.getvalue())
         if text is None:
-            st.warning(f"Couldn't read `{upload.name}` — skipping it.")
+            st.warning(f"Couldn't read {upload.name} — skipping it.")
         else:
             documents.append((upload.name, text))
 
     rows, summary = merge_results(
         registry,
-        check_policies_from_uploads(registry, documents),
-        {c["id"]: explain_policy_from_uploads(c, documents) for c in registry},
-        check_technical(registry, answers),
-        {c["id"]: explain_technical(c, answers) for c in registry},
+        policy_statuses=check_policies_from_uploads(registry, documents),
+        policy_reasons={c["id"]: explain_policy_from_uploads(c, documents) for c in registry},
+        technical_statuses=check_technical(registry, answers),
+        technical_reasons={c["id"]: explain_technical_answer(c, answers) for c in registry},
     )
 
     st.divider()
